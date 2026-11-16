@@ -85,6 +85,11 @@ def update_book(book_id: int, book_data: dict):
     if book is None:
         return None
 
+    updated_book = {**book, **book_data}
+
+    if updated_book["is_published"] and updated_book["published_year"] is None:
+        raise ValueError("Published year is required for published books")
+
     book.update(book_data)
     return book
 
